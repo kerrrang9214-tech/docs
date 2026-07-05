@@ -21,11 +21,13 @@ children:
   - /automate-copilot-cli
   - /customize-copilot
   - /administer-copilot-cli-for-your-enterprise
+  - /use-copilot-cli-in-actions
   - /automate-copilot-cli/automate-with-actions
   - /automate-copilot-cli/quickstart
   - /automate-copilot-cli/run-cli-programmatically
+  - /automate-copilot-cli/schedule-prompts
   - /content/copilot/concepts/agents/about-agent-skills
-  - /content/copilot/concepts/agents/copilot-cli/about-cli-plugins
+  - /content/copilot/concepts/agents/about-plugins
   - /content/copilot/concepts/agents/copilot-cli/about-copilot-cli
   - /content/copilot/concepts/agents/copilot-cli/about-custom-agents
   - /content/copilot/concepts/agents/copilot-cli/about-remote-control
@@ -34,6 +36,7 @@ children:
   - /content/copilot/concepts/agents/copilot-cli/chronicle
   - /content/copilot/concepts/agents/copilot-cli/comparing-cli-features
   - /content/copilot/concepts/agents/copilot-cli/context-management
+  - /content/copilot/concepts/agents/copilot-cli/tool-search
   - /content/copilot/concepts/agents/copilot-cli/fleet
   - /content/copilot/concepts/agents/copilot-cli/lsp-servers
   - /content/copilot/concepts/agents/copilot-cli/research
@@ -42,8 +45,8 @@ children:
   - /content/copilot/reference/copilot-cli-reference/cli-command-reference
   - /content/copilot/reference/copilot-cli-reference/cli-plugin-reference
   - /content/copilot/reference/copilot-cli-reference/cli-programmatic-reference
-  - /content/copilot/reference/hooks-configuration
-  - /content/copilot/responsible-use/copilot-cli
+  - /content/copilot/reference/hooks-reference
+  - /content/copilot/responsible-use/agents
   - /content/copilot/tutorials/copilot-cli-hooks
   - /customize-copilot/add-custom-instructions
   - /customize-copilot/add-mcp-servers
@@ -62,9 +65,11 @@ children:
   - /set-up-copilot-cli/troubleshoot-copilot-cli-auth
   - /use-copilot-cli/agentic-code-review
   - /use-copilot-cli/allowing-tools
+  - /use-copilot-cli/voice-input
   - /use-copilot-cli/chronicle
   - /use-copilot-cli/connecting-vs-code
   - /use-copilot-cli/delegate-tasks-to-cca
+  - /use-copilot-cli/browse-issues-prs-gists
   - /use-copilot-cli/invoke-custom-agents
   - /use-copilot-cli/manage-pull-requests
   - /use-copilot-cli/overview
@@ -72,6 +77,7 @@ children:
   - /use-copilot-cli/speed-up-task-completion
   - /use-copilot-cli/steer-agents
   - /use-copilot-cli/steer-remotely
+  - /use-copilot-cli/set-session-limit
 carousels:
   recommended:
     - /copilot/how-tos/copilot-cli/use-copilot-cli/overview

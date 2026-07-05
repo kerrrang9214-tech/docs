@@ -7606,20 +7606,7 @@
           "description": "<p>Limit results to specific fields, by their IDs. If not specified, the title field will be returned.</p>\n<p>Example: <code>fields[]=123&#x26;fields[]=456&#x26;fields[]=789</code> or <code>fields=123,456,789</code></p>",
           "in": "query",
           "required": false,
-          "schema": {
-            "oneOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "array",
-                "maxItems": 50,
-                "items": {
-                  "type": "string"
-                }
-              }
-            ]
-          }
+          "schema": {}
         },
         {
           "name": "before",
@@ -9642,7 +9629,7 @@
                         },
                         "type": {
                           "title": "Issue Type",
-                          "description": "The type of issue.",
+                          "description": "The type assigned to the issue. This is only present for issues in repositories where issue types are supported.",
                           "type": [
                             "object",
                             "null"
@@ -11424,6 +11411,30 @@
                                       ]
                                     }
                                   ]
+                                },
+                                "minimized": {
+                                  "anyOf": [
+                                    {
+                                      "type": "null"
+                                    },
+                                    {
+                                      "title": "Minimized Issue Comment",
+                                      "description": "Details about why an issue comment was minimized.",
+                                      "type": "object",
+                                      "properties": {
+                                        "reason": {
+                                          "description": "The reason the comment was minimized.",
+                                          "type": [
+                                            "string",
+                                            "null"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "reason"
+                                      ]
+                                    }
+                                  ]
                                 }
                               },
                               "required": [
@@ -11475,6 +11486,10 @@
                                 "type": "integer",
                                 "format": "int64"
                               },
+                              "issue_field_name": {
+                                "description": "The human-readable name of the issue field.",
+                                "type": "string"
+                              },
                               "node_id": {
                                 "type": "string"
                               },
@@ -11484,6 +11499,7 @@
                                 "enum": [
                                   "text",
                                   "single_select",
+                                  "multi_select",
                                   "number",
                                   "date"
                                 ]
@@ -11534,6 +11550,36 @@
                                   "name",
                                   "color"
                                 ]
+                              },
+                              "multi_select_options": {
+                                "description": "Details about the selected options",
+                                "type": [
+                                  "array",
+                                  "null"
+                                ],
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "description": "Unique identifier for the option.",
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "name": {
+                                      "description": "The name of the option",
+                                      "type": "string"
+                                    },
+                                    "color": {
+                                      "description": "The color of the option",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name",
+                                    "color"
+                                  ]
+                                }
                               }
                             },
                             "required": [
@@ -15854,7 +15900,7 @@
                         },
                         "type": {
                           "title": "Issue Type",
-                          "description": "The type of issue.",
+                          "description": "The type assigned to the issue. This is only present for issues in repositories where issue types are supported.",
                           "type": [
                             "object",
                             "null"
@@ -17636,6 +17682,30 @@
                                       ]
                                     }
                                   ]
+                                },
+                                "minimized": {
+                                  "anyOf": [
+                                    {
+                                      "type": "null"
+                                    },
+                                    {
+                                      "title": "Minimized Issue Comment",
+                                      "description": "Details about why an issue comment was minimized.",
+                                      "type": "object",
+                                      "properties": {
+                                        "reason": {
+                                          "description": "The reason the comment was minimized.",
+                                          "type": [
+                                            "string",
+                                            "null"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "reason"
+                                      ]
+                                    }
+                                  ]
                                 }
                               },
                               "required": [
@@ -17687,6 +17757,10 @@
                                 "type": "integer",
                                 "format": "int64"
                               },
+                              "issue_field_name": {
+                                "description": "The human-readable name of the issue field.",
+                                "type": "string"
+                              },
                               "node_id": {
                                 "type": "string"
                               },
@@ -17696,6 +17770,7 @@
                                 "enum": [
                                   "text",
                                   "single_select",
+                                  "multi_select",
                                   "number",
                                   "date"
                                 ]
@@ -17746,6 +17821,36 @@
                                   "name",
                                   "color"
                                 ]
+                              },
+                              "multi_select_options": {
+                                "description": "Details about the selected options",
+                                "type": [
+                                  "array",
+                                  "null"
+                                ],
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "description": "Unique identifier for the option.",
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "name": {
+                                      "description": "The name of the option",
+                                      "type": "string"
+                                    },
+                                    "color": {
+                                      "description": "The color of the option",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name",
+                                    "color"
+                                  ]
+                                }
                               }
                             },
                             "required": [
@@ -22066,7 +22171,7 @@
                         },
                         "type": {
                           "title": "Issue Type",
-                          "description": "The type of issue.",
+                          "description": "The type assigned to the issue. This is only present for issues in repositories where issue types are supported.",
                           "type": [
                             "object",
                             "null"
@@ -23848,6 +23953,30 @@
                                       ]
                                     }
                                   ]
+                                },
+                                "minimized": {
+                                  "anyOf": [
+                                    {
+                                      "type": "null"
+                                    },
+                                    {
+                                      "title": "Minimized Issue Comment",
+                                      "description": "Details about why an issue comment was minimized.",
+                                      "type": "object",
+                                      "properties": {
+                                        "reason": {
+                                          "description": "The reason the comment was minimized.",
+                                          "type": [
+                                            "string",
+                                            "null"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "reason"
+                                      ]
+                                    }
+                                  ]
                                 }
                               },
                               "required": [
@@ -23899,6 +24028,10 @@
                                 "type": "integer",
                                 "format": "int64"
                               },
+                              "issue_field_name": {
+                                "description": "The human-readable name of the issue field.",
+                                "type": "string"
+                              },
                               "node_id": {
                                 "type": "string"
                               },
@@ -23908,6 +24041,7 @@
                                 "enum": [
                                   "text",
                                   "single_select",
+                                  "multi_select",
                                   "number",
                                   "date"
                                 ]
@@ -23958,6 +24092,36 @@
                                   "name",
                                   "color"
                                 ]
+                              },
+                              "multi_select_options": {
+                                "description": "Details about the selected options",
+                                "type": [
+                                  "array",
+                                  "null"
+                                ],
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "description": "Unique identifier for the option.",
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "name": {
+                                      "description": "The name of the option",
+                                      "type": "string"
+                                    },
+                                    "color": {
+                                      "description": "The color of the option",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name",
+                                    "color"
+                                  ]
+                                }
                               }
                             },
                             "required": [
@@ -28280,7 +28444,7 @@
                         },
                         "type": {
                           "title": "Issue Type",
-                          "description": "The type of issue.",
+                          "description": "The type assigned to the issue. This is only present for issues in repositories where issue types are supported.",
                           "type": [
                             "object",
                             "null"
@@ -30062,6 +30226,30 @@
                                       ]
                                     }
                                   ]
+                                },
+                                "minimized": {
+                                  "anyOf": [
+                                    {
+                                      "type": "null"
+                                    },
+                                    {
+                                      "title": "Minimized Issue Comment",
+                                      "description": "Details about why an issue comment was minimized.",
+                                      "type": "object",
+                                      "properties": {
+                                        "reason": {
+                                          "description": "The reason the comment was minimized.",
+                                          "type": [
+                                            "string",
+                                            "null"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "reason"
+                                      ]
+                                    }
+                                  ]
                                 }
                               },
                               "required": [
@@ -30113,6 +30301,10 @@
                                 "type": "integer",
                                 "format": "int64"
                               },
+                              "issue_field_name": {
+                                "description": "The human-readable name of the issue field.",
+                                "type": "string"
+                              },
                               "node_id": {
                                 "type": "string"
                               },
@@ -30122,6 +30314,7 @@
                                 "enum": [
                                   "text",
                                   "single_select",
+                                  "multi_select",
                                   "number",
                                   "date"
                                 ]
@@ -30172,6 +30365,36 @@
                                   "name",
                                   "color"
                                 ]
+                              },
+                              "multi_select_options": {
+                                "description": "Details about the selected options",
+                                "type": [
+                                  "array",
+                                  "null"
+                                ],
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "description": "Unique identifier for the option.",
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "name": {
+                                      "description": "The name of the option",
+                                      "type": "string"
+                                    },
+                                    "color": {
+                                      "description": "The color of the option",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name",
+                                    "color"
+                                  ]
+                                }
                               }
                             },
                             "required": [
@@ -33597,20 +33820,7 @@
           "description": "<p>Limit results to specific fields, by their IDs. If not specified, the title field will be returned.</p>\n<p>Example: fields[]=123&#x26;fields[]=456&#x26;fields[]=789 or fields=123,456,789</p>",
           "in": "query",
           "required": false,
-          "schema": {
-            "oneOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "array",
-                "maxItems": 50,
-                "items": {
-                  "type": "string"
-                }
-              }
-            ]
-          }
+          "schema": {}
         }
       ],
       "bodyParameters": [],
@@ -39651,20 +39861,7 @@
           "description": "<p>Limit results to specific fields, by their IDs. If not specified, the\ntitle field will be returned.</p>\n<p>Example: <code>fields[]=123&#x26;fields[]=456&#x26;fields[]=789</code> or <code>fields=123,456,789</code></p>",
           "in": "query",
           "required": false,
-          "schema": {
-            "oneOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "array",
-                "maxItems": 50,
-                "items": {
-                  "type": "string"
-                }
-              }
-            ]
-          }
+          "schema": {}
         },
         {
           "name": "before",
@@ -40760,20 +40957,7 @@
           "description": "<p>Limit results to specific fields, by their IDs. If not specified, the title field will be returned.</p>\n<p>Example: <code>fields[]=123&#x26;fields[]=456&#x26;fields[]=789</code> or <code>fields=123,456,789</code></p>",
           "in": "query",
           "required": false,
-          "schema": {
-            "oneOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "array",
-                "maxItems": 50,
-                "items": {
-                  "type": "string"
-                }
-              }
-            ]
-          }
+          "schema": {}
         }
       ],
       "bodyParameters": [],
@@ -42764,7 +42948,7 @@
                         },
                         "type": {
                           "title": "Issue Type",
-                          "description": "The type of issue.",
+                          "description": "The type assigned to the issue. This is only present for issues in repositories where issue types are supported.",
                           "type": [
                             "object",
                             "null"
@@ -44546,6 +44730,30 @@
                                       ]
                                     }
                                   ]
+                                },
+                                "minimized": {
+                                  "anyOf": [
+                                    {
+                                      "type": "null"
+                                    },
+                                    {
+                                      "title": "Minimized Issue Comment",
+                                      "description": "Details about why an issue comment was minimized.",
+                                      "type": "object",
+                                      "properties": {
+                                        "reason": {
+                                          "description": "The reason the comment was minimized.",
+                                          "type": [
+                                            "string",
+                                            "null"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "reason"
+                                      ]
+                                    }
+                                  ]
                                 }
                               },
                               "required": [
@@ -44597,6 +44805,10 @@
                                 "type": "integer",
                                 "format": "int64"
                               },
+                              "issue_field_name": {
+                                "description": "The human-readable name of the issue field.",
+                                "type": "string"
+                              },
                               "node_id": {
                                 "type": "string"
                               },
@@ -44606,6 +44818,7 @@
                                 "enum": [
                                   "text",
                                   "single_select",
+                                  "multi_select",
                                   "number",
                                   "date"
                                 ]
@@ -44656,6 +44869,36 @@
                                   "name",
                                   "color"
                                 ]
+                              },
+                              "multi_select_options": {
+                                "description": "Details about the selected options",
+                                "type": [
+                                  "array",
+                                  "null"
+                                ],
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "description": "Unique identifier for the option.",
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "name": {
+                                      "description": "The name of the option",
+                                      "type": "string"
+                                    },
+                                    "color": {
+                                      "description": "The color of the option",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name",
+                                    "color"
+                                  ]
+                                }
                               }
                             },
                             "required": [
@@ -48976,7 +49219,7 @@
                         },
                         "type": {
                           "title": "Issue Type",
-                          "description": "The type of issue.",
+                          "description": "The type assigned to the issue. This is only present for issues in repositories where issue types are supported.",
                           "type": [
                             "object",
                             "null"
@@ -50758,6 +51001,30 @@
                                       ]
                                     }
                                   ]
+                                },
+                                "minimized": {
+                                  "anyOf": [
+                                    {
+                                      "type": "null"
+                                    },
+                                    {
+                                      "title": "Minimized Issue Comment",
+                                      "description": "Details about why an issue comment was minimized.",
+                                      "type": "object",
+                                      "properties": {
+                                        "reason": {
+                                          "description": "The reason the comment was minimized.",
+                                          "type": [
+                                            "string",
+                                            "null"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "reason"
+                                      ]
+                                    }
+                                  ]
                                 }
                               },
                               "required": [
@@ -50809,6 +51076,10 @@
                                 "type": "integer",
                                 "format": "int64"
                               },
+                              "issue_field_name": {
+                                "description": "The human-readable name of the issue field.",
+                                "type": "string"
+                              },
                               "node_id": {
                                 "type": "string"
                               },
@@ -50818,6 +51089,7 @@
                                 "enum": [
                                   "text",
                                   "single_select",
+                                  "multi_select",
                                   "number",
                                   "date"
                                 ]
@@ -50868,6 +51140,36 @@
                                   "name",
                                   "color"
                                 ]
+                              },
+                              "multi_select_options": {
+                                "description": "Details about the selected options",
+                                "type": [
+                                  "array",
+                                  "null"
+                                ],
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "description": "Unique identifier for the option.",
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "name": {
+                                      "description": "The name of the option",
+                                      "type": "string"
+                                    },
+                                    "color": {
+                                      "description": "The color of the option",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name",
+                                    "color"
+                                  ]
+                                }
                               }
                             },
                             "required": [
@@ -55188,7 +55490,7 @@
                         },
                         "type": {
                           "title": "Issue Type",
-                          "description": "The type of issue.",
+                          "description": "The type assigned to the issue. This is only present for issues in repositories where issue types are supported.",
                           "type": [
                             "object",
                             "null"
@@ -56970,6 +57272,30 @@
                                       ]
                                     }
                                   ]
+                                },
+                                "minimized": {
+                                  "anyOf": [
+                                    {
+                                      "type": "null"
+                                    },
+                                    {
+                                      "title": "Minimized Issue Comment",
+                                      "description": "Details about why an issue comment was minimized.",
+                                      "type": "object",
+                                      "properties": {
+                                        "reason": {
+                                          "description": "The reason the comment was minimized.",
+                                          "type": [
+                                            "string",
+                                            "null"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "reason"
+                                      ]
+                                    }
+                                  ]
                                 }
                               },
                               "required": [
@@ -57021,6 +57347,10 @@
                                 "type": "integer",
                                 "format": "int64"
                               },
+                              "issue_field_name": {
+                                "description": "The human-readable name of the issue field.",
+                                "type": "string"
+                              },
                               "node_id": {
                                 "type": "string"
                               },
@@ -57030,6 +57360,7 @@
                                 "enum": [
                                   "text",
                                   "single_select",
+                                  "multi_select",
                                   "number",
                                   "date"
                                 ]
@@ -57080,6 +57411,36 @@
                                   "name",
                                   "color"
                                 ]
+                              },
+                              "multi_select_options": {
+                                "description": "Details about the selected options",
+                                "type": [
+                                  "array",
+                                  "null"
+                                ],
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "description": "Unique identifier for the option.",
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "name": {
+                                      "description": "The name of the option",
+                                      "type": "string"
+                                    },
+                                    "color": {
+                                      "description": "The color of the option",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name",
+                                    "color"
+                                  ]
+                                }
                               }
                             },
                             "required": [
@@ -61402,7 +61763,7 @@
                         },
                         "type": {
                           "title": "Issue Type",
-                          "description": "The type of issue.",
+                          "description": "The type assigned to the issue. This is only present for issues in repositories where issue types are supported.",
                           "type": [
                             "object",
                             "null"
@@ -63184,6 +63545,30 @@
                                       ]
                                     }
                                   ]
+                                },
+                                "minimized": {
+                                  "anyOf": [
+                                    {
+                                      "type": "null"
+                                    },
+                                    {
+                                      "title": "Minimized Issue Comment",
+                                      "description": "Details about why an issue comment was minimized.",
+                                      "type": "object",
+                                      "properties": {
+                                        "reason": {
+                                          "description": "The reason the comment was minimized.",
+                                          "type": [
+                                            "string",
+                                            "null"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "reason"
+                                      ]
+                                    }
+                                  ]
                                 }
                               },
                               "required": [
@@ -63235,6 +63620,10 @@
                                 "type": "integer",
                                 "format": "int64"
                               },
+                              "issue_field_name": {
+                                "description": "The human-readable name of the issue field.",
+                                "type": "string"
+                              },
                               "node_id": {
                                 "type": "string"
                               },
@@ -63244,6 +63633,7 @@
                                 "enum": [
                                   "text",
                                   "single_select",
+                                  "multi_select",
                                   "number",
                                   "date"
                                 ]
@@ -63294,6 +63684,36 @@
                                   "name",
                                   "color"
                                 ]
+                              },
+                              "multi_select_options": {
+                                "description": "Details about the selected options",
+                                "type": [
+                                  "array",
+                                  "null"
+                                ],
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "description": "Unique identifier for the option.",
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "name": {
+                                      "description": "The name of the option",
+                                      "type": "string"
+                                    },
+                                    "color": {
+                                      "description": "The color of the option",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name",
+                                    "color"
+                                  ]
+                                }
                               }
                             },
                             "required": [
@@ -66714,20 +67134,7 @@
           "description": "<p>Limit results to specific fields, by their IDs. If not specified, the title field will be returned.</p>\n<p>Example: fields[]=123&#x26;fields[]=456&#x26;fields[]=789 or fields=123,456,789</p>",
           "in": "query",
           "required": false,
-          "schema": {
-            "oneOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "array",
-                "maxItems": 50,
-                "items": {
-                  "type": "string"
-                }
-              }
-            ]
-          }
+          "schema": {}
         }
       ],
       "bodyParameters": [],
@@ -72755,20 +73162,7 @@
           "description": "<p>Limit results to specific fields, by their IDs. If not specified, the\ntitle field will be returned.</p>\n<p>Example: <code>fields[]=123&#x26;fields[]=456&#x26;fields[]=789</code> or <code>fields=123,456,789</code></p>",
           "in": "query",
           "required": false,
-          "schema": {
-            "oneOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "array",
-                "maxItems": 50,
-                "items": {
-                  "type": "string"
-                }
-              }
-            ]
-          }
+          "schema": {}
         },
         {
           "name": "before",
